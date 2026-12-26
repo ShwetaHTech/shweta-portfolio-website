@@ -1,13 +1,12 @@
-// ShwetaPortfolioWebsite shared JavaScript behaviour.
-document.addEventListener('DOMContentLoaded', () => {
-  const yearElement = document.getElementById('year');
-  if (yearElement) yearElement.textContent = new Date().getFullYear();
-
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('#site-header .nav-link').forEach((link) => {
-    if (link.getAttribute('href') === currentPage) {
-      link.classList.add('active');
-      link.setAttribute('aria-current', 'page');
-    }
+// Contact form validation and setup guidance.
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("contactForm");
+  if (!form) return;
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const status = document.getElementById("formStatus");
+    status.textContent = "Your details are valid. To enable message delivery, connect a Formspree endpoint in the form action attribute.";
+    status.classList.add("form-note-highlight");
   });
 });
